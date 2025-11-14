@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/Web_Logo.png" type="image/png">
+</head>
+
+<body>
+  <div class="container">
+    <nav class="sidebar">
+      <h2>PORTFOLIO</h2>
+      <ul>
+        <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-section="about">About Me</a></li>
+        <li><a href="#" class="nav-link" data-section="projects">My Projects</a></li>
+        <li><a href="#" class="nav-link" data-section="contacts">Contact</a></li>
+      </ul>
+
+      <!-- Light/Dark Mode Toggle -->
+      <div class="theme-toggle">
+        <button id="modeToggle">🌙 Dark Mode</button>
+      </div>
+    </nav>
+
+    <main class="main">
+      <section id="home" class="section active">
+        <div class="home-content">
+          <div class="home-text">
+            <h1 id="intro"></h1>
+            <p>1st Year Computer Science Student</p>
+            <div class="home-buttons">
+              <button id="checkWorkBtn" class="check-work-btn">Check My Work</button>
+              <button id="talkAIBtn" class="talk-ai-btn">Talk to my AI</button>
+            </div>
+
+          </div>
+          <div class="home-image-wrapper">
+            <img id="homeImage" src="images/home/yan_2.png" alt="Home Image">
+            <div class="image-box"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <!-- <img src="images/icons/star-light.png" alt="AI Star" class="ai-logo" id="aiLogoHeader"> -->
+        <div class="about-header">
+          <div class="about-intro">
+            <h1 id="aboutTitle"><img src="images/icons/star-light.png" class="ai-logo"><span>About Me</span></h1>
+            <p id="aboutSubtitle">Hi! I'm Jullan Maglinte, a computer science student. Ask me anything below!</p>
+          </div>
+        </div>
+
+        <!-- Quick Questions Floating Card -->
+        <div class="quick-questions-card" id="quickQuestions">
+          <button class="question-btn">Who are you?</button>
+          <button class="question-btn">What can you do?</button>
+          <button class="question-btn">Show me your projects</button>
+        </div>
+
+        <!-- Chat Container -->
+        <div id="chatContainer" class="chat-container">
+          <div id="chatBox" class="chat-box">
+            <!-- Messages appear here -->
+          </div>
+          <!-- Typing indicator at bottom -->
+          <div class="typing-indicator" id="typingIndicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Chat Input Outside -->
+        <div class="chat-input-wrapper">
+          <input type="text" id="chatInput" placeholder="Type a message..." />
+          <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h1>What I’ve Built</h1>
+        <div class="project-list">
+          <div class="project-card">
+            <div class="project-image">
+              <span class="project-label web">Web</span>
+              <img src="images/haircut.jpg" alt="Haircut Monitor" />
+            </div>
+            <h3>Haircut Monitor</h3>
+            <p>Automates responses and interacts with users intelligently.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <span class="project-label web">Web</span>
+              <img src="images/biometric.jpg" alt="Biometric QR Code Scanner" />
+            </div>
+            <h3>Biometric QR Code Scanner</h3>
+            <p>A responsive Biometric QR Code Scanner built using HTML and Javascript.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <span class="project-label npm">NPM</span>
+              <img src="images/npm.jpg" alt="Fontstyles npm" />
+            </div>
+            <h3>Fontstyles NPM Package</h3>
+            <p> Fontstyles is a lightweight npm package that makes styling your text a breeze.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <span class="project-label bot">Bot</span>
+              <img src="images/botpack.jpg" alt="Botpack">
+            </div>
+            <h3>Messenger Bot</h3>
+            <p>A Simple BotPack for starting a Messenger chatbot.</p>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <span class="project-label bot">Bot</span>
+              <img src="images/pagebot.jpg" alt="Pagebot">
+            </div>
+            <h3>Facebook Bot</h3>
+            <p>A simple Facebook Pagebot builder for Facebook Developers!</p>
+          </div>
+
+          <!-- Project Modal -->
+          <div id="projectModal" class="project-modal">
+            <div class="modal-content">
+              <span class="close-btn">&times;</span>
+              <h2 id="modalTitle">Project Title</h2>
+              <img id="modalImage" src="" alt="Project Image">
+              <p id="modalDescription">Project description goes here...</p>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+      <section id="contacts" class="section">
+        <h1>Contact Me</h1>
+        <div class="contact-container">
+          <div class="contact-card">
+            <h3>Send a Message</h3>
+            <form class="contact-form">
+              <input type="text" placeholder="Your Name" required>
+              <input type="email" placeholder="Your Email" required>
+              <textarea rows="4" placeholder="Your Message"></textarea>
+              <button type="submit">Send</button>
+            </form>
+          </div>
+          <div class="contact-card">
+            <h3>Connect</h3>
+            <p>Follow me on social platforms:</p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/jullan.maglinte"><i class="fab fa-facebook"></i></a>
+              <a href="https://www.instagram.com/jolen_and_mugs?igsh=ZDd5eTBwbWx1Ym1y"><i
+                  class="fab fa-instagram"></i></a>
+              <a href="https://www.github.com/YANDEVA"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button id="scrollTopBtn" title="Go to top">↑</button>
+  <script src="script.js"></script>
+</body>
+
+</html>

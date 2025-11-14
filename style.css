@@ -1,0 +1,1008 @@
+/* =========================================================
+   🎨 GLOBAL VARIABLES & THEME
+========================================================= */
+:root {
+  /* Dark Mode (Default) */
+  --bg-color: linear-gradient(135deg, #0f0f0f, #1a1a1a, #202020);
+  --text-color: #fff;
+  --sidebar-bg: rgba(30, 30, 30, 0.8);
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --hover-bg: rgba(255, 255, 255, 0.3);
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-hover-bg: rgba(255, 255, 255, 0.3);
+  --btn-text: #fff;
+  --highlight: #fffffffc;
+}
+
+/* Light Mode */
+body.light-mode {
+  --bg-color: linear-gradient(145deg, rgba(244, 244, 244, 0.86), rgb(220, 220, 220));
+  --text-color: #1a1a1a;
+  --sidebar-bg: rgba(203, 203, 203, 0.823);
+  --card-bg: rgba(176, 174, 174, 0.618);
+  --hover-bg: rgba(0, 0, 0, 0.262);
+  --btn-bg: rgba(175, 175, 175, 0.608);
+  --btn-hover-bg: rgba(0, 0, 0, 0.2);
+  --btn-text: #000;
+  --highlight: #000000;
+}
+
+/* =========================================================
+   🌍 GLOBAL STYLES
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  background: var(--bg-color);
+  color: var(--text-color);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  user-select: none;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+/* =========================================================
+   🧭 SIDEBAR
+========================================================= */
+.sidebar {
+  width: 15%;
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+  justify-content: space-between;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+}
+
+.sidebar h2 {
+  color: var(--text-color);
+  margin-bottom: 2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.sidebar ul {
+  list-style: none;
+  text-align: center;
+  width: 100%;
+}
+
+.sidebar ul li {
+  margin: 1.5rem 0;
+}
+
+.sidebar ul li a {
+  color: #666;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  margin-bottom: 1rem;
+}
+
+#modeToggle {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+#modeToggle:hover {
+  background: var(--hover-bg);
+}
+
+/* =========================================================
+   🖥️ MAIN / SECTIONS BASE
+========================================================= */
+.main {
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.section.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================================
+   🏠 HOME SECTION
+========================================================= */
+#home {
+  display: flex;
+  align-items: flex-end; /* stick content to the bottom */
+  justify-content: center;
+  height: 100vh;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  gap: 3rem;
+}
+
+.home-text {
+  flex: 1;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.home-text h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.home-text p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  color: #aaa;
+}
+
+/* ====== Buttons ====== */
+.home-buttons button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  transform-origin: center;
+  transition: transform 0.25s ease-out, background 0.3s ease;
+}
+
+/* Button hover effect (pop + color change) */
+.home-buttons button:hover {
+  transform: scale(1.1);
+  background: var(--btn-hover-bg);
+}
+
+/* Button fade-up animation delays */
+.home-buttons button:nth-child(1) {
+  animation-delay: 0.6s;
+}
+
+.home-buttons button:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.home-buttons button:nth-child(3) {
+  animation-delay: 1s;
+}
+
+/* ====== Home Image ====== */
+.home-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 60%;
+  max-width: 200vh;
+  height: auto;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  border-radius: 10px;
+  transform: translateX(30px);
+  transition: transform 0.4s ease;
+}
+
+.home-image-wrapper {
+  position: relative;
+  width: 60%; /* adjust as needed */
+  margin: 0 auto;
+}
+
+.home-image-wrapper img {
+  width: 100%;
+  display: block;
+  border-radius: 10px 10px 0 0; /* only round top corners */
+  object-fit: cover;
+}
+
+/* The image box below the image */
+.image-box {
+  width: 100%;
+  height: 40%; /* height of the box */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  border-radius: 0 0 10px 10px; /* only round bottom corners */
+}
+
+/* ====== Fade Up Animation ====== */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+    /* prevents transform override issues */
+  }
+}
+
+/* Apply animation to text */
+.home-text h1,
+.home-text p {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.home-text p {
+  animation-delay: 0.3s;
+}
+
+/* ====== Highlighted Text ====== */
+.highlight {
+  color: var(--highlight);
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(129, 129, 129, 0.803);
+}
+
+/* ====== Blinking Cursor Effect ====== */
+#intro::after {
+  content: "|";
+  margin-left: 1px;
+  opacity: 1;
+  animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ====== Responsive Design ====== */
+@media (max-width: 992px) {
+  .home-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .home-image img {
+    width: 60%;
+    max-width: 300px;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   💬 ABOUT ME / AI CHAT SECTION
+========================================================= */
+#about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+
+#aboutTitle {
+  margin-bottom: 0.5rem;
+  line-height: 1.05;
+}
+
+#aboutSubtitle {
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+  max-width: 700px;
+  color: var(--text-color);
+  opacity: 0.9;
+}
+
+/* ===== AI Star Icon ===== */
+.ai-logo {
+  width: 35px;
+  height: 35px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+  animation: floatStar 3s ease-in-out infinite;
+  transition: filter 0.3s ease;
+}
+
+body.light-mode .ai-logo {
+  filter: invert(1) drop-shadow(0 0 3px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes floatStar {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.9;
+  }
+}
+
+/* ===== CHAT LAYOUT ===== */
+.about-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.chat-container {
+  background: linear-gradient(145deg, rgba(20, 20, 20, 0.85), rgba(40, 40, 40, 0.75));
+  border-radius: 15px;
+  width: 90%;
+  max-width: 900px;
+  height: 500px;
+  padding: 1rem;
+  overflow-y: auto;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  text-align: left;
+  display: none;
+  transition: all 0.5s ease;
+  margin: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+.chat-container.active {
+  display: block;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  user-select: text;
+}
+
+.msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 75%;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--btn-bg);
+}
+
+.msg.bot {
+  align-self: flex-start;
+  background: var(--bg-color);
+}
+
+/* ===== QUICK QUESTIONS BUTTONS ===== */
+.quick-questions-card {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  padding: 1rem 1.5rem;
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.quick-questions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.question-btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+  transition: transform 0.25s ease, background 0.3s ease;
+}
+
+/* Fade-in delays like home buttons */
+.question-btn:nth-child(1) {
+  animation-delay: 0.4s;
+}
+
+.question-btn:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.question-btn:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+/* Hover effect (pop + color change) */
+.question-btn:hover {
+  transform: scale(1.1);
+  background: var(--btn-hover-bg);
+}
+
+/* ===== TYPING INDICATOR ===== */
+.typing-indicator {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 10px;
+  height: 20px;
+  position: sticky;
+  bottom: 0;
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: blinkDot 1.4s infinite both;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blinkDot {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+    opacity: 0.3;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== CHAT INPUT ===== */
+.chat-input {
+  width: 400px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.chat-input.fade-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chat-input.active {
+  width: 900px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+  backdrop-filter: blur(10px);
+}
+
+.chat-input button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--hover-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.chat-input button:hover {
+  transform: scale(1.1);
+}
+
+/* ====== Fade Up Animation ====== */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== CHAT INPUT OUTSIDE ===== */
+.chat-input-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 1rem auto 2rem auto;
+  width: 90%;
+  max-width: 900px;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition: transform 0.4 ease, opacity 0.4s ease;
+}
+
+.chat-input-wrapper.fade-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chat-input-wrapper input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+  backdrop-filter: blur(10px);
+}
+
+.chat-input-wrapper button {
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--hover-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.chat-input-wrapper button:hover {
+  transform: scale(1.1);
+}
+
+/* ===== SCROLLBAR DESIGN ===== */
+.chat-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================================
+   🧩 PROJECTS SECTION
+========================================================= */
+#projects {
+  padding: 10rem 1rem 1rem;
+  min-height: 100vh;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.project-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border-radius: 15px;
+  width: 280px;
+  padding: 1.2rem 0.8rem;
+  color: var(--text-color);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  background: var(--hover-bg);
+  transform: translateY(-5px);
+}
+
+.project-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  /* fill container */
+  object-fit: cover;
+  /* keep aspect ratio, crop if necessary */
+  border-radius: 12px;
+}
+
+.project-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-color);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  transition: 0.3s ease;
+}
+
+.project-card:hover .project-label {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ===== Scroll-to-Top Button ===== */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--card-bg);
+  /* matches your card style */
+  color: var(--text-color);
+  border: none;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, transform 0.3s ease;
+  z-index: 999;
+}
+
+#scrollTopBtn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#scrollTopBtn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: var(--hover-bg);
+}
+
+/* ===== Scrollbar for Portfolio Sections ===== */
+.main::-webkit-scrollbar,
+#projects::-webkit-scrollbar,
+#contacts::-webkit-scrollbar,
+.chat-container::-webkit-scrollbar {
+  width: 12px;
+  /* slightly wider for style */
+}
+
+.main::-webkit-scrollbar-track,
+#projects::-webkit-scrollbar-track,
+#contacts::-webkit-scrollbar-track,
+.chat-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  /* subtle glass effect */
+  border-radius: 12px;
+}
+
+.main::-webkit-scrollbar-thumb,
+#projects::-webkit-scrollbar-thumb,
+#contacts::-webkit-scrollbar-thumb,
+.chat-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  /* matches hover/bg color */
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  /* glass effect */
+  transition: background 0.3s ease;
+}
+
+.main::-webkit-scrollbar-thumb:hover,
+#projects::-webkit-scrollbar-thumb:hover,
+#contacts::-webkit-scrollbar-thumb:hover,
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+  /* highlight on hover */
+}
+
+.project-modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.852);
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 2rem;
+  border-radius: 15px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.modal-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+/* =========================================================
+   📞 CONTACT SECTION
+========================================================= */
+#contacts {
+  text-align: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.contact-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border-radius: 15px;
+  width: 300px;
+  padding: 1.5rem;
+  color: var(--text-color);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: 0.3s;
+}
+
+.contact-card h3 {
+  margin-bottom: 1rem;
+}
+
+.contact-card:hover {
+  background: var(--hover-bg);
+  transform: translateY(-5px);
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.social-links a {
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: #aaf;
+}
+
+/* Contact Form Inputs & Textarea Styling */
+.contact-form input,
+.contact-form textarea {
+width: 100%;
+padding: 0.8rem 1rem;
+margin-bottom: 1rem;
+border-radius: 12px;
+border: none;
+background: rgba(255, 255, 255, 0.1); /* glassy look */
+color: var(--text-color);
+font-size: 1rem;
+backdrop-filter: blur(12px);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+transition: all 0.3s ease;
+resize: none; /* prevent resizing for textarea */
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+color: rgba(255, 255, 255, 0.6);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+outline: none;
+background: rgba(255, 255, 255, 0.2); /* lighter on focus */
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+color: var(--text-color);
+}
+
+.contact-form button {
+width: 100%;
+padding: 0.8rem 1rem;
+border-radius: 12px;
+border: none;
+background: var(--btn-bg);
+color: var(--btn-text);
+font-size: 1rem;
+font-weight: 500;
+cursor: pointer;
+backdrop-filter: blur(10px);
+transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+background: var(--btn-hover-bg);
+transform: scale(1.05);
+}
+
+/* Scrollbar for Contact Form Textarea */
+.contact-form textarea::-webkit-scrollbar {
+width: 10px; /* scrollbar width */
+}
+
+.contact-form textarea::-webkit-scrollbar-track {
+background: rgba(255, 255, 255, 0.05); /* subtle track */
+border-radius: 10px;
+}
+
+.contact-form textarea::-webkit-scrollbar-thumb {
+background: rgba(255, 255, 255, 0.3); /* glassy thumb */
+border-radius: 10px;
+backdrop-filter: blur(6px);
+transition: background 0.3s ease;
+}
+
+.contact-form textarea::-webkit-scrollbar-thumb:hover {
+background: rgba(255, 255, 255, 0.5); /* highlight on hover */
+}
+
+/* =========================================================
+   📱 RESPONSIVE DESIGN
+========================================================= */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 25%;
+  }
+
+  .home-text h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .home-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .home-image {
+    max-width: 300px;
+    margin-top: 1.5rem;
+  }
+}
